@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rifas Oficiais - A Camisa do seu Time por Apenas R$1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+      }
+      .hero-bg {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://images.unsplash.com/photo-1515523110822-9331ac78b7b3?q=80&w=1920&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+      }
+      .progress-bar-fill {
+        transition: width 0.5s ease-in-out;
+      }
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
+      /* Estilos para o Modal da Gemini API */
+      .modal-loader {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #10b981;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body class="text-slate-800">
+    <header class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+      <nav
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a href="#" class="text-2xl font-bold text-emerald-600">
+          ⚽ Rifas Oficiais
+        </a>
+        <div class="hidden md:flex items-center space-x-6 font-medium">
+          <a
+            href="#rifas"
+            class="text-slate-600 hover:text-emerald-600 transition-colors"
+            >Rifas Ativas</a
+          >
+          <a
+            href="#como-funciona"
+            class="text-slate-600 hover:text-emerald-600 transition-colors"
+            >Como Funciona</a
+          >
+          <a
+            href="#ganhadores"
+            class="text-slate-600 hover:text-emerald-600 transition-colors"
+            >Ganhadores</a
+          >
+          <a
+            href="#faq"
+            class="text-slate-600 hover:text-emerald-600 transition-colors"
+            >FAQ</a
+          >
+        </div>
+        <a
+          href="#rifas"
+          class="bg-emerald-500 text-white font-bold px-5 py-2.5 rounded-lg hover:bg-emerald-600 transition-transform hover:scale-105 shadow-md"
+        >
+          Participar
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero" class="hero-bg text-white py-24 md:py-40">
+        <div class="container mx-auto px-6 text-center">
+          <h1
+            class="text-4xl md:text-6xl font-extrabold leading-tight tracking-tighter"
+          >
+            A camisa oficial do seu time<br />por apenas
+            <span class="text-emerald-300">R$ 1,00</span>
+          </h1>
+          <p class="mt-6 text-lg md:text-xl text-slate-200 max-w-2xl mx-auto">
+            Participe de sorteios rápidos, seguros e 100% oficiais. O prêmio é
+            um vale-compras de R$ 500 para retirar sua camisa na loja do clube!
+          </p>
+          <a
+            href="#rifas"
+            class="mt-10 inline-block bg-white text-emerald-600 font-bold text-lg px-10 py-4 rounded-lg hover:bg-emerald-50 transition-transform hover:scale-105 shadow-xl"
+          >
+            Escolher minha Rifa
+          </a>
+        </div>
+      </section>
+
+      <section id="como-funciona" class="py-20 md:py-28">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900">
+              É fácil e rápido participar
+            </h2>
+            <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+              Em apenas 3 passos você já está concorrendo.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-10 md:gap-6 max-w-5xl mx-auto">
+            <div class="text-center">
+              <div
+                class="w-20 h-20 mx-auto bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl font-bold mb-5"
+              >
+                1
+              </div>
+              <h3 class="text-xl font-semibold">Escolha a Rifa</h3>
+              <p class="text-slate-600 mt-2">
+                Navegue pelas rifas ativas e escolha a camisa do seu time do
+                coração.
+              </p>
+            </div>
+            <div class="text-center">
+              <div
+                class="w-20 h-20 mx-auto bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl font-bold mb-5"
+              >
+                2
+              </div>
+              <h3 class="text-xl font-semibold">Compre seu Número</h3>
+              <p class="text-slate-600 mt-2">
+                Pague apenas R$ 1,00 via PIX de forma rápida e segura. É um
+                número por CPF em cada sorteio.
+              </p>
+            </div>
+            <div class="text-center">
+              <div
+                class="w-20 h-20 mx-auto bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl font-bold mb-5"
+              >
+                3
+              </div>
+              <h3 class="text-xl font-semibold">Aguarde e Concorra</h3>
+              <p class="text-slate-600 mt-2">
+                Assim que os 1.200 números são vendidos, o sorteio é realizado e
+                o ganhador é notificado na hora!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rifas" class="py-20 md:py-28 bg-slate-100">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900">
+              Rifas Ativas
+            </h2>
+            <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+              Estas são as camisas que estão esperando por um novo dono. Garanta
+              seu número!
+            </p>
+          </div>
+          <div
+            id="rifas-container"
+            class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
+          ></div>
+        </div>
+      </section>
+
+      <section id="ganhadores" class="py-20 md:py-28">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900">
+              Últimos Ganhadores
+            </h2>
+            <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+              A sorte já sorriu para eles. O próximo pode ser você!
+            </p>
+          </div>
+          <div
+            class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-6xl mx-auto text-center"
+          >
+            <div
+              class="bg-white p-5 rounded-xl shadow-md border border-slate-100"
+            >
+              <img
+                src="https://placehold.co/100x100/E2E8F0/475569?text=👤"
+                class="w-20 h-20 rounded-full mx-auto mb-3"
+                alt="Foto do Ganhador"
+              />
+              <p class="font-semibold">João S.</p>
+              <p class="text-sm text-slate-500">Rio de Janeiro, RJ</p>
+              <p
+                class="text-xs mt-2 p-1 bg-emerald-100 text-emerald-700 rounded-full"
+              >
+                Camisa do Flamengo
+              </p>
+            </div>
+            <div
+              class="bg-white p-5 rounded-xl shadow-md border border-slate-100"
+            >
+              <img
+                src="https://placehold.co/100x100/E2E8F0/475569?text=👤"
+                class="w-20 h-20 rounded-full mx-auto mb-3"
+                alt="Foto do Ganhador"
+              />
+              <p class="font-semibold">Maria P.</p>
+              <p class="text-sm text-slate-500">São Paulo, SP</p>
+              <p
+                class="text-xs mt-2 p-1 bg-slate-200 text-slate-700 rounded-full"
+              >
+                Camisa do Corinthians
+              </p>
+            </div>
+            <div
+              class="bg-white p-5 rounded-xl shadow-md border border-slate-100"
+            >
+              <img
+                src="https://placehold.co/100x100/E2E8F0/475569?text=👤"
+                class="w-20 h-20 rounded-full mx-auto mb-3"
+                alt="Foto do Ganhador"
+              />
+              <p class="font-semibold">Carlos F.</p>
+              <p class="text-sm text-slate-500">Belo Horizonte, MG</p>
+              <p class="text-xs mt-2 p-1 bg-slate-900 text-white rounded-full">
+                Camisa do Atlético-MG
+              </p>
+            </div>
+            <div
+              class="bg-white p-5 rounded-xl shadow-md border border-slate-100"
+            >
+              <img
+                src="https://placehold.co/100x100/E2E8F0/475569?text=👤"
+                class="w-20 h-20 rounded-full mx-auto mb-3"
+                alt="Foto do Ganhador"
+              />
+              <p class="font-semibold">Ana L.</p>
+              <p class="text-sm text-slate-500">Porto Alegre, RS</p>
+              <p
+                class="text-xs mt-2 p-1 bg-blue-100 text-blue-700 rounded-full"
+              >
+                Camisa do Grêmio
+              </p>
+            </div>
+            <div
+              class="bg-white p-5 rounded-xl shadow-md border border-slate-100"
+            >
+              <img
+                src="https://placehold.co/100x100/E2E8F0/475569?text=👤"
+                class="w-20 h-20 rounded-full mx-auto mb-3"
+                alt="Foto do Ganhador"
+              />
+              <p class="font-semibold">Pedro M.</p>
+              <p class="text-sm text-slate-500">Salvador, BA</p>
+              <p class="text-xs mt-2 p-1 bg-red-100 text-red-700 rounded-full">
+                Camisa do Bahia
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="parceiros" class="py-16 bg-slate-100">
+        <div class="container mx-auto px-6">
+          <h3
+            class="text-center text-slate-500 font-semibold uppercase tracking-wider"
+          >
+            Parceiros Oficiais
+          </h3>
+          <div
+            class="mt-8 flex flex-wrap justify-center items-center gap-x-12 gap-y-6"
+          >
+            <p class="font-bold text-xl text-slate-400">FLAMENGO</p>
+            <p class="font-bold text-xl text-slate-400">PALMEIRAS</p>
+            <p class="font-bold text-xl text-slate-400">CORINTHIANS</p>
+            <p class="font-bold text-xl text-slate-400">SÃO PAULO</p>
+            <p class="font-bold text-xl text-slate-400">GRÊMIO</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="py-20 md:py-28">
+        <div class="container mx-auto px-6 max-w-3xl">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900">
+              Perguntas Frequentes
+            </h2>
+            <p class="mt-4 text-lg text-slate-600">
+              Tire aqui suas principais dúvidas sobre o nosso serviço.
+            </p>
+          </div>
+          <div id="faq-accordion" class="space-y-4"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-slate-900 text-white py-16">
+      <div class="container mx-auto px-6 text-center text-slate-400">
+        <a href="#" class="text-2xl font-bold text-white mb-4 inline-block">
+          ⚽ Rifas Oficiais
+        </a>
+        <p class="max-w-md mx-auto">
+          Uma plataforma criada por e para apaixonados por futebol, conectando
+          torcedores, clubes e lojas oficiais.
+        </p>
+        <div class="mt-8">
+          <a href="#" class="hover:text-white">Termos de Serviço</a>
+          <span class="mx-2">|</span>
+          <a href="#" class="hover:text-white">Política de Privacidade</a>
+        </div>
+        <p class="text-sm mt-8 text-slate-500">
+          &copy; 2025 Rifas Oficiais. Todos os direitos reservados.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Modal para a História da Camisa (Gemini API) -->
+    <div
+      id="story-modal"
+      class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 transition-opacity duration-300"
+    >
+      <div
+        class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 md:p-8 relative transform scale-95 transition-transform duration-300"
+      >
+        <button
+          id="close-modal-btn"
+          class="absolute top-4 right-4 text-slate-500 hover:text-slate-800 text-2xl"
+        >
+          &times;
+        </button>
+        <h3
+          id="modal-team-title"
+          class="text-2xl font-bold text-slate-900 mb-4"
+        >
+          Carregando História...
+        </h3>
+        <div id="modal-content" class="text-slate-700">
+          <div id="modal-loader" class="mx-auto modal-loader"></div>
+          <p id="modal-story-text" class="text-lg leading-relaxed mt-4"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const rifasData = [
+          {
+            team: "Flamengo",
+            sold: 1050,
+            total: 1200,
+            img: "https://placehold.co/600x600/C8102E/000000?text=CRF",
+          },
+          {
+            team: "Corinthians",
+            sold: 890,
+            total: 1200,
+            img: "https://placehold.co/600x600/000000/FFFFFF?text=SCCP",
+          },
+          {
+            team: "Palmeiras",
+            sold: 1150,
+            total: 1200,
+            img: "https://placehold.co/600x600/006437/FFFFFF?text=SEP",
+          },
+          {
+            team: "São Paulo",
+            sold: 750,
+            total: 1200,
+            img: "https://placehold.co/600x600/FF0000/FFFFFF?text=SPFC",
+          },
+          {
+            team: "Vasco da Gama",
+            sold: 420,
+            total: 1200,
+            img: "https://placehold.co/600x600/000000/FFFFFF?text=CRVG",
+          },
+          {
+            team: "Grêmio",
+            sold: 980,
+            total: 1200,
+            img: "https://placehold.co/600x600/0D80BF/FFFFFF?text=GFPA",
+          },
+          {
+            team: "Internacional",
+            sold: 330,
+            total: 1200,
+            img: "https://placehold.co/600x600/C8102E/FFFFFF?text=SCI",
+          },
+          {
+            team: "Cruzeiro",
+            sold: 610,
+            total: 1200,
+            img: "https://placehold.co/600x600/0033A0/FFFFFF?text=CEC",
+          },
+        ];
+
+        const rifasContainer = document.getElementById("rifas-container");
+        rifasData.forEach((rifa) => {
+          const percentage = (rifa.sold / rifa.total) * 100;
+          // ATUALIZAÇÃO: O botão de compra agora é um link para a página de compra.
+          const card = `
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="${rifa.img}" alt="Camisa do ${
+            rifa.team
+          }" class="w-full h-56 object-cover">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-bold">${rifa.team}</h3>
+                            <div class="mt-4 flex-grow">
+                                <div class="flex justify-between items-center text-sm font-medium text-slate-600 mb-1">
+                                    <span>${rifa.sold.toLocaleString(
+                                      "pt-BR"
+                                    )} / ${rifa.total.toLocaleString(
+            "pt-BR"
+          )}</span>
+                                    <span>${percentage.toFixed(0)}%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2.5">
+                                    <div class="bg-emerald-500 h-2.5 rounded-full progress-bar-fill" style="width: ${percentage}%"></div>
+                                </div>
+                            </div>
+                            <div class="mt-auto pt-6">
+                                <a href="comprar.html?time=${encodeURIComponent(
+                                  rifa.team
+                                )}" class="block text-center w-full bg-emerald-500 text-white font-bold py-3 rounded-lg hover:bg-emerald-600 transition-colors shadow-md">
+                                    Comprar por R$ 1,00
+                                </a>
+                                <button class="generate-story-btn mt-3 w-full bg-slate-200 text-slate-800 font-semibold py-2.5 rounded-lg hover:bg-slate-300 transition-colors text-sm flex items-center justify-center gap-2" data-team="${
+                                  rifa.team
+                                }">
+                                    ✨ Gerar História da Camisa
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+          rifasContainer.innerHTML += card;
+        });
+
+        const faqData = [
+          {
+            q: "O site é seguro?",
+            a: "Sim! Utilizamos as melhores práticas de segurança do mercado e processamos pagamentos via PIX, que é o método mais seguro disponível hoje. Seus dados estão protegidos.",
+          },
+          {
+            q: "Como recebo o prêmio?",
+            a: "O ganhador recebe um código único por e-mail e WhatsApp. Basta apresentar esse código junto com um documento de identificação na loja oficial do clube parceiro para retirar o vale-compras de R$ 500 e escolher sua camisa.",
+          },
+          {
+            q: "Posso comprar mais de um número?",
+            a: "Sim, você pode comprar quantos números desejar para aumentar suas chances. A limitação de um número por CPF foi removida para esta nova fase.",
+          },
+          {
+            q: "Quando o sorteio acontece?",
+            a: "O sorteio é 100% automático e acontece imediatamente após a venda do último dos 1.200 números. O resultado é divulgado na hora em nosso site e o ganhador é notificado.",
+          },
+        ];
+
+        const faqAccordion = document.getElementById("faq-accordion");
+        faqData.forEach((item, index) => {
+          const faqItem = `
+                     <div class="border border-slate-200 rounded-lg">
+                        <h2>
+                            <button type="button" class="flex items-center justify-between w-full p-5 font-semibold text-left" data-accordion-target="faq-body-${index}">
+                                <span>${item.q}</span>
+                                <span class="accordion-arrow transform transition-transform duration-300">▼</span>
+                            </button>
+                        </h2>
+                        <div id="faq-body-${index}" class="accordion-content">
+                            <div class="p-5 pt-0 text-slate-600">
+                                <p>${item.a}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+          faqAccordion.innerHTML += faqItem;
+        });
+
+        faqAccordion.addEventListener("click", (e) => {
+          const button = e.target.closest("[data-accordion-target]");
+          if (!button) return;
+
+          const targetId = button.getAttribute("data-accordion-target");
+          const content = document.getElementById(targetId);
+          const arrow = button.querySelector(".accordion-arrow");
+          const isExpanded =
+            content.style.maxHeight && content.style.maxHeight !== "0px";
+
+          if (isExpanded) {
+            content.style.maxHeight = "0px";
+            arrow.style.transform = "rotate(0deg)";
+          } else {
+            content.style.maxHeight = content.scrollHeight + "px";
+            arrow.style.transform = "rotate(-180deg)";
+          }
+        });
+
+        // --- Lógica do Modal e Gemini API ---
+        const storyModal = document.getElementById("story-modal");
+        const modalTeamTitle = document.getElementById("modal-team-title");
+        const modalStoryText = document.getElementById("modal-story-text");
+        const modalLoader = document.getElementById("modal-loader");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const modalContainer = storyModal.querySelector("div");
+
+        function openModal() {
+          storyModal.classList.remove("hidden");
+          setTimeout(() => {
+            storyModal.style.opacity = "1";
+            modalContainer.style.transform = "scale(1)";
+          }, 10);
+        }
+
+        function closeModal() {
+          storyModal.style.opacity = "0";
+          modalContainer.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            storyModal.classList.add("hidden");
+          }, 300);
+        }
+
+        async function generateJerseyStory(
+          teamName,
+          retries = 3,
+          delay = 1000
+        ) {
+          modalLoader.classList.remove("hidden");
+          modalStoryText.textContent = "";
+          modalTeamTitle.textContent = `História da Camisa: ${teamName}`;
+          openModal();
+
+          const apiKey = "";
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+          const systemPrompt =
+            "Você é um historiador de futebol apaixonado e um excelente contador de histórias. Sua especialidade são as camisas de times de futebol brasileiros.";
+          const userQuery = `Gere um parágrafo curto, emocionante e cativante (no máximo 3-4 frases) sobre a história e o significado da camisa do ${teamName}. Mencione um ídolo ou um momento histórico inesquecível associado a ela. O objetivo é fazer um torcedor sentir orgulho e desejo por essa camisa.`;
+
+          const payload = {
+            contents: [{ parts: [{ text: userQuery }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+          };
+
+          try {
+            const response = await fetch(apiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+              if (
+                retries > 0 &&
+                (response.status === 429 || response.status >= 500)
+              ) {
+                console.warn(
+                  `API call failed. Retrying in ${delay / 1000}s...`
+                );
+                await new Promise((res) => setTimeout(res, delay));
+                return generateJerseyStory(teamName, retries - 1, delay * 2);
+              }
+              throw new Error(`API Error: ${response.statusText}`);
+            }
+
+            const result = await response.json();
+            const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            if (text) {
+              modalStoryText.textContent = text;
+            } else {
+              throw new Error("Resposta da API inválida.");
+            }
+          } catch (error) {
+            console.error("Error calling Gemini API:", error);
+            modalStoryText.textContent =
+              "Não foi possível gerar a história desta camisa no momento. Por favor, tente novamente mais tarde.";
+          } finally {
+            modalLoader.classList.add("hidden");
+          }
+        }
+
+        rifasContainer.addEventListener("click", (e) => {
+          const btn = e.target.closest(".generate-story-btn");
+          if (btn) {
+            const teamName = btn.dataset.team;
+            generateJerseyStory(teamName);
+          }
+        });
+
+        closeModalBtn.addEventListener("click", closeModal);
+        storyModal.addEventListener("click", (e) => {
+          if (e.target === storyModal) {
+            closeModal();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

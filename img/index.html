@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprar Rifa - Rifas Oficiais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Remove as setas do input de número */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-emerald-600">
+                ⚽ Rifas Oficiais
+            </a>
+            <a href="index.html#rifas" class="bg-emerald-500 text-white font-bold px-5 py-2.5 rounded-lg hover:bg-emerald-600 transition-transform hover:scale-105 shadow-md">
+                Ver outras Rifas
+            </a>
+        </nav>
+    </header>
+
+    <main class="py-16 md:py-24">
+        <div class="container mx-auto px-6">
+            <div class="bg-white p-8 rounded-2xl shadow-xl max-w-4xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <!-- Coluna da Imagem -->
+                <div class="text-center">
+                    <img id="jersey-image" src="https://placehold.co/600x600/E2E8F0/475569?text=?" alt="Camisa do Time" class="w-full max-w-sm mx-auto rounded-lg shadow-md">
+                </div>
+                <!-- Coluna de Compra -->
+                <div class="flex flex-col">
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900">Rifa da Camisa do <span id="team-name">...</span></h1>
+                    <p class="mt-2 text-slate-600">Selecione quantos números da sorte você deseja comprar para aumentar suas chances de ganhar!</p>
+                
+                    <div class="mt-8">
+                        <label for="quantity-input" class="block text-sm font-medium text-slate-700 mb-2">Quantidade:</label>
+                        <div class="flex items-center">
+                            <button id="minus-btn" class="w-12 h-12 flex items-center justify-center text-2xl font-bold bg-slate-200 text-slate-700 rounded-l-lg hover:bg-slate-300 transition-colors">-</button>
+                            <input id="quantity-input" type="number" min="1" max="100" value="1" class="w-full h-12 text-center text-xl font-bold border-t border-b border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent">
+                            <button id="plus-btn" class="w-12 h-12 flex items-center justify-center text-2xl font-bold bg-slate-200 text-slate-700 rounded-r-lg hover:bg-slate-300 transition-colors">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button class="quantity-preset-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2 rounded-md transition-colors" data-qty="10">10</button>
+                        <button class="quantity-preset-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2 rounded-md transition-colors" data-qty="25">25</button>
+                        <button class="quantity-preset-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2 rounded-md transition-colors" data-qty="50">50</button>
+                        <button class="quantity-preset-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2 rounded-md transition-colors" data-qty="100">100</button>
+                    </div>
+
+                    <div class="mt-8 border-t pt-6">
+                         <div class="flex justify-between items-center text-2xl font-bold">
+                            <span class="text-slate-600">Total:</span>
+                            <span id="total-price" class="text-emerald-600">R$ 1,00</span>
+                        </div>
+                    </div>
+
+                    <button id="payment-btn" class="mt-6 w-full bg-emerald-500 text-white font-bold py-4 rounded-lg text-lg hover:bg-emerald-600 transition-transform hover:scale-105 shadow-lg">
+                        Pagar R$ 1,00 com PIX
+                    </button>
+                    <p class="text-center text-xs text-slate-500 mt-3">Pagamento 100% seguro. Seus números serão gerados após a confirmação.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-slate-900 text-white py-16">
+        <div class="container mx-auto px-6 text-center text-slate-400">
+             <a href="index.html" class="text-2xl font-bold text-white mb-4 inline-block">
+                ⚽ Rifas Oficiais
+            </a>
+            <p class="max-w-md mx-auto">Uma plataforma criada por e para apaixonados por futebol, conectando torcedores, clubes e lojas oficiais.</p>
+            <div class="mt-8">
+                <a href="#" class="hover:text-white">Termos de Serviço</a>
+                <span class="mx-2">|</span>
+                <a href="#" class="hover:text-white">Política de Privacidade</a>
+            </div>
+            <p class="text-sm mt-8 text-slate-500">&copy; 2025 Rifas Oficiais. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const rifasData = {
+                'Flamengo': { img: 'https://placehold.co/600x600/C8102E/000000?text=CRF' },
+                'Corinthians': { img: 'https://placehold.co/600x600/000000/FFFFFF?text=SCCP' },
+                'Palmeiras': { img: 'https://placehold.co/600x600/006437/FFFFFF?text=SEP' },
+                'São Paulo': { img: 'https://placehold.co/600x600/FF0000/FFFFFF?text=SPFC' },
+                'Vasco da Gama': { img: 'https://placehold.co/600x600/000000/FFFFFF?text=CRVG' },
+                'Grêmio': { img: 'https://placehold.co/600x600/0D80BF/FFFFFF?text=GFPA' },
+                'Internacional': { img: 'https://placehold.co/600x600/C8102E/FFFFFF?text=SCI' },
+                'Cruzeiro': { img: 'https://placehold.co/600x600/0033A0/FFFFFF?text=CEC' }
+            };
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const team = urlParams.get('time');
+            const teamData = rifasData[team];
+
+            const teamNameEl = document.getElementById('team-name');
+            const jerseyImageEl = document.getElementById('jersey-image');
+
+            if (team && teamData) {
+                teamNameEl.textContent = team;
+                jerseyImageEl.src = teamData.img;
+                jerseyImageEl.alt = `Camisa do ${team}`;
+            } else {
+                teamNameEl.textContent = 'Time não encontrado';
+                // Lógica para lidar com um time inválido (redirecionar ou mostrar mensagem)
+            }
+            
+            const quantityInput = document.getElementById('quantity-input');
+            const minusBtn = document.getElementById('minus-btn');
+            const plusBtn = document.getElementById('plus-btn');
+            const presetBtns = document.querySelectorAll('.quantity-preset-btn');
+            const totalPriceEl = document.getElementById('total-price');
+            const paymentBtn = document.getElementById('payment-btn');
+            const pricePerTicket = 1;
+
+            function updatePrice() {
+                const quantity = parseInt(quantityInput.value) || 0;
+                const total = quantity * pricePerTicket;
+                const formattedTotal = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                
+                totalPriceEl.textContent = formattedTotal;
+                paymentBtn.textContent = `Pagar ${formattedTotal} com PIX`;
+            }
+
+            minusBtn.addEventListener('click', () => {
+                let currentValue = parseInt(quantityInput.value);
+                if (currentValue > 1) {
+                    quantityInput.value = currentValue - 1;
+                    updatePrice();
+                }
+            });
+
+            plusBtn.addEventListener('click', () => {
+                let currentValue = parseInt(quantityInput.value);
+                if (currentValue < parseInt(quantityInput.max)) {
+                    quantityInput.value = currentValue + 1;
+                    updatePrice();
+                }
+            });
+
+            quantityInput.addEventListener('input', () => {
+                 // Garante que o valor não seja menor que o mínimo ou maior que o máximo
+                let value = parseInt(quantityInput.value);
+                const min = parseInt(quantityInput.min);
+                const max = parseInt(quantityInput.max);
+                if (value < min) quantityInput.value = min;
+                if (value > max) quantityInput.value = max;
+                updatePrice();
+            });
+
+            presetBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    quantityInput.value = btn.dataset.qty;
+                    updatePrice();
+                });
+            });
+
+            // Inicializa o preço
+            updatePrice();
+        });
+    </script>
+</body>
+</html>
